@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Feed Assist LinkedIn",
+  "version": "1.0.0",
+  "description": "Scroll and interact on LinkedIn with human-like timing (randomized delays).",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["https://www.linkedin.com/*", "http://127.0.0.1:3948/*"],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Feed Assist LinkedIn"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/*"],
+      "js": ["lib/humanTiming.js", "lib/extensionLogger.js", "content/linkedin-feed.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

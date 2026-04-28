@@ -1,0 +1,11 @@
+{
+  "name": "feed-assist-linkedin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension + local log server",
+  "scripts": {
+    "start": "node server/server.js",
+    "server": "node server/server.js",
+    "backend": "node server/server.js"
+  }
+}

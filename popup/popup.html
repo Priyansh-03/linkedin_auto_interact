@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feed Assist LinkedIn</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>Feed Assist LinkedIn</h1>
+    <p class="hint">Stay on <strong>linkedin.com/feed</strong> and press Start. If nothing happens, <strong>reload the tab</strong> once. Optional: run <code>npm start</code> to log actions to <code>127.0.0.1:3948</code>.</p>
+
+    <label class="row">
+      <span>Activity intensity</span>
+      <input type="range" id="intensity" min="5" max="100" value="55" />
+      <span id="intensityVal">0.55</span>
+    </label>
+    <p class="slider-help">Higher = longer reads, bigger scrolls, more bursts/steps. Range 0.05–1.00.</p>
+
+    <label class="check">
+      <input type="checkbox" id="enableLike" checked />
+      Allow Like (uses Like chance when checked)
+    </label>
+
+    <label class="row">
+      <span>Like chance</span>
+      <input type="range" id="likeProbability" min="0" max="100" value="22" />
+      <span id="likeVal">22%</span>
+    </label>
+    <p class="slider-help">Only if “Allow Like” is on: roughly how often a Like may be attempted (still random each time).</p>
+
+    <div class="actions">
+      <button type="button" id="start" class="primary">Start</button>
+      <button type="button" id="stop">Stop</button>
+    </div>
+    <p id="status" class="status">Idle</p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
